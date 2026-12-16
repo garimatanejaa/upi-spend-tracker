@@ -1,5 +1,5 @@
 {
-  "name": "upi-spend-tracker",
+  "name": "paisa-de-ping",
   "version": "0.1.0",
   "private": true,
   "description": "Log UPI bank SMS alerts to a Google Sheet with an iOS Shortcut and Google Apps Script",

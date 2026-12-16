@@ -94,7 +94,7 @@ function setup() {
 
 /** Run from the editor to add a made-up transaction and see the row appear. */
 function testRecordSms() {
-  var sample = 'Sent Rs.1.00 From HDFC Bank A/C *0000 To TEST MERCHANT On 16/12/26 Ref 000000000001 Not You? Call 18002586161';
+  var sample = 'Sent Rs.1.00 From HDFC Bank A/C *0000 To TEST MERCHANT On 16/12/26 Ref 000000000001 Not You? Call 18000000000';
   Logger.log(recordSms(sample, 'AX-HDFCBK', new Date()));
 }
 

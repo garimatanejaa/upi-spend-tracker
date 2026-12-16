@@ -1,4 +1,6 @@
-# upi-spend-tracker
+# paisa-de-ping
+
+Every UPI ping, straight into your spending sheet.
 
 Every time your bank texts you about a UPI payment, your iPhone sends that SMS to a small Google Apps Script web app, which reads it and adds a row to a Google Sheet.
 
@@ -43,7 +45,7 @@ You need about 15 minutes, a Google account and your iPhone.
 ### 2. Add the Apps Script
 
 1. In the Sheet, open **Extensions → Apps Script**.
-2. Rename the project, for example **upi-spend-tracker**.
+2. Rename the project, for example **paisa-de-ping**.
 3. The editor opens with a file called `Code.gs`. Replace its contents with `src/Code.js` from this repo.
 4. Click **+ → Script** to add a file named `Parser` and paste `src/Parser.js`. Do the same for `Categories` with `src/Categories.js`.
 5. Optional: under **Project Settings (gear icon)**, tick **Show "appsscript.json" manifest file in editor**, then paste `src/appsscript.json` into it. If you skip this, set the time zone to **(GMT+05:30) India Standard Time** in Project Settings.
@@ -62,7 +64,7 @@ The web app URL works for anyone who has it, so the Shortcut sends a secret with
 ### 4. Create the tabs and try it once
 
 1. In the editor's function dropdown, pick **setup** and click **Run**.
-2. Google asks you to authorise the script. Pick your account. You'll see "Google hasn't verified this app" because it's your own script: click **Advanced → Go to upi-spend-tracker (unsafe)** → **Allow**. It only gets access to this spreadsheet.
+2. Google asks you to authorise the script. Pick your account. You'll see "Google hasn't verified this app" because it's your own script: click **Advanced → Go to paisa-de-ping (unsafe)** → **Allow**. It only gets access to this spreadsheet.
 3. Back in the Sheet you'll see two tabs, **Transactions** and **Unparsed**.
 4. Pick **testRecordSms** and click **Run**. A made-up ₹1 row appears in **Transactions**. Delete that row afterwards.
 

@@ -9,12 +9,12 @@ const { parseUpiSms } = loadScripts(['Parser.js']);
 const cases = [
   {
     name: 'HDFC sent (new format, multi-line)',
-    sms: 'Sent Rs.250.00\nFrom HDFC Bank A/C *1234\nTo SWIGGY\nOn 16/12/26\nRef 612345678901\nNot You?\nCall 18002586161/SMS BLOCK UPI to 7308080808',
+    sms: 'Sent Rs.250.00\nFrom HDFC Bank A/C *1234\nTo SWIGGY\nOn 16/12/26\nRef 612345678901\nNot You?\nCall 18000000000/SMS BLOCK UPI to 9000000001',
     want: { type: 'debit', amount: 250, counterparty: 'SWIGGY', bank: 'HDFC', account: '1234', upiRef: '612345678901' },
   },
   {
     name: 'HDFC debited to VPA (older format)',
-    sms: 'Money Sent! Rs.1,499.00 debited from HDFC Bank A/c **1234 on 16-12-26 to VPA amazon@apl(UPI Ref No 612345678902). Not you? Call on 18002586161 to report',
+    sms: 'Money Sent! Rs.1,499.00 debited from HDFC Bank A/c **1234 on 16-12-26 to VPA amazon@apl(UPI Ref No 612345678902). Not you? Call on 18000000000 to report',
     want: { type: 'debit', amount: 1499, counterparty: 'amazon@apl', bank: 'HDFC', account: '1234', upiRef: '612345678902' },
   },
   {
@@ -24,7 +24,7 @@ const cases = [
   },
   {
     name: 'ICICI debited, merchant credited',
-    sms: 'ICICI Bank Acct XX123 debited for Rs 349.00 on 16-Dec-26; ZOMATO credited. UPI:612345678904. Call 18002662 for dispute. SMS BLOCK 123 to 9215676766.',
+    sms: 'ICICI Bank Acct XX123 debited for Rs 349.00 on 16-Dec-26; ZOMATO credited. UPI:612345678904. Call 18000000002 for dispute. SMS BLOCK 123 to 9000000002.',
     want: { type: 'debit', amount: 349, counterparty: 'ZOMATO', bank: 'ICICI', account: '123', upiRef: '612345678904' },
   },
   {
@@ -34,7 +34,7 @@ const cases = [
   },
   {
     name: 'SBI debited without currency',
-    sms: 'Dear UPI user A/C X1234 debited by 120.0 on date 16Dec26 trf to UBER INDIA Refno 612345678906. If not u? call 1800111109. -SBI',
+    sms: 'Dear UPI user A/C X1234 debited by 120.0 on date 16Dec26 trf to UBER INDIA Refno 612345678906. If not u? call 1800000003. -SBI',
     want: { type: 'debit', amount: 120, counterparty: 'UBER INDIA', bank: 'SBI', account: '1234', upiRef: '612345678906' },
   },
   {
@@ -44,7 +44,7 @@ const cases = [
   },
   {
     name: 'Axis P2M debit',
-    sms: 'INR 89.00 debited\nA/c no. XX1234\n16-12-26, 13:45:10\nUPI/P2M/612345678908/BLINKIT\nNot you? SMS BLOCKUPI Cust ID to 919951860002\nAxis Bank',
+    sms: 'INR 89.00 debited\nA/c no. XX1234\n16-12-26, 13:45:10\nUPI/P2M/612345678908/BLINKIT\nNot you? SMS BLOCKUPI Cust ID to 910000000004\nAxis Bank',
     want: { type: 'debit', amount: 89, counterparty: 'BLINKIT', bank: 'Axis', account: '1234', upiRef: '612345678908' },
   },
   {
@@ -54,7 +54,7 @@ const cases = [
   },
   {
     name: 'Kotak sent to VPA',
-    sms: 'Sent Rs.60.00 from Kotak Bank AC X1234 to chaipoint@icici on 16-12-26.UPI Ref 612345678910. Not you, https://kotak.com/KBANKT/Fraud',
+    sms: 'Sent Rs.60.00 from Kotak Bank AC X1234 to chaipoint@icici on 16-12-26.UPI Ref 612345678910. Not you, https://example.com/fraud',
     want: { type: 'debit', amount: 60, counterparty: 'chaipoint@icici', bank: 'Kotak', account: '1234', upiRef: '612345678910' },
   },
   {
